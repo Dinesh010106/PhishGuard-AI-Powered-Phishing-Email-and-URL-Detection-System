@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f1f">
+    <title>PhishGuard | SOC Command Center</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="brand-copy">
+                <h2>PhishGuard</h2>
+                <span>SECURITY OPERATIONS</span>
+            </div>
+        </a>
+
+        <div class="menu-title">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#scanner" class="nav-link">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Threat Scanner</span>
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Security Analytics</span>
+            </a>
+
+            <a href="#activity" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Scan History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="menu-title">SECURITY TOOLS</div>
+
+        <div class="sidebar-tools">
+
+            <div class="tool-link">
+                <i class="fa-solid fa-link"></i>
+                <span>URL Intelligence</span>
+                <span class="tool-status">ACTIVE</span>
+            </div>
+
+            <div class="tool-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Email Security</span>
+                <span class="tool-status">ACTIVE</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Local monitoring active</small>
+                </div>
+            </div>
+
+            <div class="version">PHISHGUARD v1.0.0</div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <strong>PhishGuard</strong>
+            </div>
+
+            <div class="page-heading">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    SECURITY OPERATIONS CENTER
+                </div>
+
+                <h1>Command Center</h1>
+
+                <p>
+                    Monitor, analyze and investigate suspicious digital activity.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    LOCAL SYSTEM
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong>Security Analyst</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">OVERVIEW</span>
+                    <h2>Security Overview</h2>
+                    <p>Live summary of recorded URL analysis activity.</p>
+                </div>
+
+                <span class="section-chip">
+                    <i class="fa-solid fa-database"></i>
+                    DATABASE CONNECTED
+                </span>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card stat-blue">
+                    <div class="stat-top">
+                        <span>Total Scans</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="totalScans">0</h2>
+                    <small>Recorded analysis requests</small>
+                    <div class="stat-decoration"></div>
+                </article>
+
+
+                <article class="stat-card stat-red">
+                    <div class="stat-top">
+                        <span>Threats Detected</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="threatCount">0</h2>
+                    <small>Medium and high-risk results</small>
+                    <div class="stat-decoration"></div>
+                </article>
+
+
+                <article class="stat-card stat-green">
+                    <div class="stat-top">
+                        <span>Lower-Risk Results</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-shield-check"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="safeCount">0</h2>
+                    <small>No indicators found by current model</small>
+                    <div class="stat-decoration"></div>
+                </article>
+
+
+                <article class="stat-card stat-cyan">
+                    <div class="stat-top">
+                        <span>Detection Engine</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="engine-status">RANDOM FOREST</h2>
+                    <small>Local ML model integration</small>
+                    <div class="stat-decoration"></div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- THREAT SCANNER -->
+        <section class="scanner-section" id="scanner">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">THREAT INVESTIGATION</span>
+                    <h2>Threat Scanner</h2>
+                    <p>Inspect suspicious URLs and email messages.</p>
+                </div>
+
+                <span class="section-chip">
+                    <i class="fa-solid fa-lock"></i>
+                    LOCAL ANALYSIS
+                </span>
+            </div>
+
+
+            <div class="scanner-card">
+
+                <!-- SCANNER HEADER -->
+                <div class="scanner-topline">
+
+                    <div class="scanner-title">
+
+                        <div class="scanner-title-icon">
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+
+                        <div>
+                            <h3>Threat Analysis Workspace</h3>
+                            <p>URL and Email phishing detection engine</p>
+                        </div>
+
+                    </div>
+
+                    <span class="engine-tag">
+                        <span class="status-dot"></span>
+                        ENGINE READY
+                    </span>
+
+                </div>
+
+
+                <!-- SCANNER TABS -->
+                <div class="scanner-tabs">
+
+                    <button class="tab-btn active"
+                            data-mode="url"
+                            type="button">
+
+                        <i class="fa-solid fa-link"></i>
+                        URL Scanner
+
+                    </button>
+
+
+                    <button class="tab-btn"
+                            data-mode="email"
+                            type="button">
+
+                        <i class="fa-solid fa-envelope"></i>
+                        Email Scanner
+
+                    </button>
+
+                </div>
+
+
+                <!-- INPUT AREA -->
+                <div class="input-area">
+
+                    <!-- URL INPUT -->
+                    <div id="urlFields">
+
+                        <label id="inputLabel" for="urlInput">
+                            TARGET URL
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-globe input-icon"></i>
+
+                            <input type="text"
+                                   id="urlInput"
+                                   placeholder="https://example.com"
+                                   autocomplete="off"
+                                   spellcheck="false">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL INPUT -->
+                    <div id="emailFields" hidden>
+
+                        <label for="senderInput">
+                            SENDER EMAIL ADDRESS
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user input-icon"></i>
+
+                            <input type="email"
+                                   id="senderInput"
+                                   placeholder="example@company.com"
+                                   autocomplete="off">
+
+                        </div>
+
+
+                        <label for="subjectInput">
+                            EMAIL SUBJECT
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-heading input-icon"></i>
+
+                            <input type="text"
+                                   id="subjectInput"
+                                   placeholder="Enter email subject">
+
+                        </div>
+
+
+                        <label for="emailInput">
+                            EMAIL MESSAGE
+                        </label>
+
+                        <textarea id="emailInput"
+                                  rows="7"
+                                  placeholder="Paste the complete email message here..."></textarea>
+
+                    </div>
+
+
+                    <!-- INPUT HELP -->
+                    <div class="input-help" id="inputHelp">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Enter a URL as text. Do not open suspicious links.
+
+                    </div>
+
+
+                    <!-- ANALYZE BUTTON -->
+                    <button class="analyze-btn"
+                            id="analyzeBtn"
+                            type="button">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Analyze Target
+
+                        <i class="fa-solid fa-arrow-right button-arrow"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYSIS RESULTS -->
+            <section class="result-section" id="resultSection" hidden>
+
+                <div class="result-header">
+
+                    <div>
+                        <span class="section-kicker">ANALYSIS COMPLETE</span>
+                        <h2>Threat Assessment</h2>
+                        <p id="resultDescription">
+                            Analysis results and detected warning indicators.
+                        </p>
+                    </div>
+
+                    <span id="resultRiskBadge" class="risk-badge">
+                        PENDING
+                    </span>
+
+                </div>
+
+
+                <!-- PREDICTION CARDS -->
+                <div class="prediction-grid">
+
+                    <article class="prediction-card">
+
+                        <span class="card-label">MODEL PREDICTION</span>
+
+                        <h2 id="predictionStatus">--</h2>
+
+                        <p id="predictionDescription">
+                            Detection engine assessment
+                        </p>
+
+                    </article>
+
+
+                    <article class="prediction-card">
+
+                        <span class="card-label">RISK SCORE</span>
+
+                        <h2 id="riskScore">0%</h2>
+
+                        <div class="progress-track">
+
+                            <div id="riskProgress"
+                                 class="progress-fill">
+                            </div>
+
+                        </div>
+
+                        <p id="riskScoreDescription">
+                            Estimated risk score
+                        </p>
+
+                    </article>
+
+
+                    <article class="prediction-card">
+
+                        <span class="card-label">RISK LEVEL</span>
+
+                        <h2 id="riskLevel">--</h2>
+
+                        <p>Based on configured detection rules</p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- URL SCAN DETAILS -->
+                <div class="scan-details" id="urlScanDetails">
+
+                    <h3>
+                        <i class="fa-solid fa-list-check"></i>
+                        URL Scan Details
+                    </h3>
+
+                    <div class="detail-row">
+                        <span>Scanned URL</span>
+                        <strong id="scannedURL">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>HTTPS Enabled</span>
+                        <strong id="httpsStatus">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Hostname</span>
+                        <strong id="hostnameValue">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>URL Length</span>
+                        <strong id="urlLength">--</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL SCAN DETAILS -->
+                <div class="scan-details" id="emailScanDetails" hidden>
+
+                    <h3>
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        Email Scan Details
+                    </h3>
+
+                    <div class="detail-row">
+                        <span>Sender</span>
+                        <strong id="emailSenderValue">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Subject</span>
+                        <strong id="emailSubjectValue">--</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Extracted Links</span>
+                        <strong id="emailLinksValue">0</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- DETECTION REASONS -->
+                <div class="scan-details" id="reasonsDetails">
+
+                    <h3>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Detection Findings
+                    </h3>
+
+                    <ul id="reasonsList">
+                        <li>No findings available.</li>
+                    </ul>
+
+                </div>
+
+
+                <!-- WARNING -->
+                <div class="scan-warning">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Detection results are estimates. A low-risk result does not prove that a URL or email is safe.
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="analytics-section" id="analytics">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">VISUAL INTELLIGENCE</span>
+                    <h2>Security Analytics</h2>
+                    <p>Explore recorded scan patterns and risk distribution.</p>
+                </div>
+
+                <span class="section-chip">
+                    <i class="fa-solid fa-chart-line"></i>
+                    DATABASE ANALYTICS
+                </span>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <article class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+                            <h3>Threat Distribution</h3>
+                            <p>Recorded scans by risk level</p>
+                        </div>
+
+                        <span class="chart-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <div>
+                            <h3>Scan Activity</h3>
+                            <p>Daily URL scans over the last seven days</p>
+                        </div>
+
+                        <span class="chart-icon">
+                            <i class="fa-solid fa-chart-area"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+        <section class="activity-section" id="activity">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">INVESTIGATION LOG</span>
+                    <h2>Recent Scan Activity</h2>
+                    <p>Review previously recorded analysis results.</p>
+                </div>
+
+                <span class="section-chip">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    SCAN HISTORY
+                </span>
+
+            </div>
+
+
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Recent Events</h3>
+                    <span>Latest recorded scans</span>
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TARGET</th>
+                                <th>TYPE</th>
+                                <th>ASSESSMENT</th>
+                                <th>RISK</th>
+                                <th>TIME</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="historyBody">
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No scan activity yet. Start your first scan.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <span>PHISHGUARD</span>
+            · Cybersecurity Learning Project
+            · Local Analysis Environment
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPTS: LOAD EACH ONLY ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

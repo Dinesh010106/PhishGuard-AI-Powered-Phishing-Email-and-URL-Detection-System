@@ -1,0 +1,11 @@
+url,label
+https://google.com,0
+https://wikipedia.org,0
+https://microsoft.com,0
+https://github.com,0
+https://python.org,0
+http://example-login-verify.test,1
+http://secure-account-update.test,1
+http://account-password.test,1
+http://banking-login.test,1
+http://verify-wallet.test,1
